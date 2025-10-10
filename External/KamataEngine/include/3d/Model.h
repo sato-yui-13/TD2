@@ -226,6 +226,8 @@ public: // 静的メンバ関数
 	/// <param name="blendMode">ブレンドモード</param>
 	/// <param name="depthTestMode">デプステストモード</param>
 	static void PreDraw(CullingMode cullingMode = CullingMode::kBack, BlendMode blendMode = BlendMode::kNormal, DepthTestMode depthTestMode = DepthTestMode::kOn);
+	
+	//ID3D12GraphicsCommandList
 
 	/// <summary>
 	/// 描画後処理
