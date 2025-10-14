@@ -9,4 +9,6 @@ void Skydome::Initialize(Model* model, Camera* camera) {
 
 void Skydome::Update() { worldTransform_.TransferMatrix(); }
 
+
+
 void Skydome::Draw() { model_->Draw(worldTransform_, *camera_); }
