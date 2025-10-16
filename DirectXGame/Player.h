@@ -43,7 +43,7 @@ public:
 	void Draw();
 
 	//ゴール
-
+	//bool IsOnGoal(const Player&player);
 
 	// getter(02_06スライド11枚目で追加)
 	const WorldTransform& GetWorldTransform() const { return worldTransform_; }
@@ -66,14 +66,16 @@ public:
 	// 02_12 11枚目 デスフラグ
 	bool IsDead() const { return isDead_; }
 
+
+		// ゴールに来たらクリア画面に行く
+	int Clear = false;
+
 private:
 	// ワールド変換データ
 	WorldTransform worldTransform_;
 
 	// モデル
 	Model* model_ = nullptr;
-
-
 
 	// テクスチャハンドル
 	//  uint32_t textureHandle_ = 0u;
@@ -159,6 +161,10 @@ private:
 		//ゴールのフラグ
 		bool goal = false;
 	};
+
+
+
+
 
 	// 02_07 スライド13枚目
 	void CheckMapCollision(CollisionMapInfo& info);

@@ -45,7 +45,7 @@ public:
 	uint32_t GetNumBlockVirtical() const { return kNumBlockVirtical; }
 	uint32_t GetNumBlockHorizontal() const { return kNumBlockHorizontal; }
 
-	// 02_07 スライド22枚目
+	// 02_07 スライド22枚目  vk
 	IndexSet GetMapChipIndexSetByPosition(const Vector3& position);
 	// 02_07 スライド33枚目
 	Rect GetRectByIndex(uint32_t xIndex, uint32_t yIndex);

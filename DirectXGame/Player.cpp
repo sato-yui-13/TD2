@@ -75,6 +75,27 @@ void Player::InputMove() {
 		velocity_ = Add(Vector3(0, -kGravityAcceleration / 60.0f, 0), velocity_);
 		velocity_.y = std::max(velocity_.y, -kLimitFallSpeed);
 	}
+
+	// マップチップ３にプレイヤーいるとステージ終わり->メニュー画面に移動
+
+	//横
+	mapChipField_->GetNumBlockHorizontal();
+	//縦
+	mapChipField_->GetNumBlockVirtical();
+
+
+	int map[20][100];
+
+	int mx = (int)(velocity_.x / 20);
+	int mz = (int)(velocity_.y / 100);
+
+	    if (mx >= 0 && mx < int(mapChipField_->GetNumBlockHorizontal()) &&mz >= 0 && mz < int(mapChipField_->GetNumBlockVirtical())){
+		if (map[mz][mx] == 3) {
+			    Clear = true;//ゴールにプレイヤー到達
+		};
+	
+
+	};
 }
 
 // 02_07 スライド13枚目
@@ -444,7 +465,9 @@ void Player::UpDate() {
 
 void Player::Draw() { model_->Draw(worldTransform_, *camera_); }
 
-// マップチップ３にプレイヤーいるとステージ終わり->メニュー画面に移動
+
+
+
 
 
 // 02_10 10枚目

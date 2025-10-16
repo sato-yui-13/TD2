@@ -1,6 +1,7 @@
 #include "GameScene.h"
 #include "KamataEngine.h"
 #include "TitleScene.h"
+#include"Player.h"
 #include <Windows.h>
 
 using namespace KamataEngine;
@@ -8,11 +9,13 @@ using namespace KamataEngine;
 TitleScene* titleScene = nullptr;
 GameScene* gameScene = nullptr;
 
-// 02_12 25枚目(Scene sceneまで)
+Player* player_ = player_;
+    // 02_12 25枚目(Scene sceneまで)
 enum class Scene {
 	kUnknown = 0,
 	kTitle,
 	kGame,
+	kClear
 };
 
 // 現在シーン（型）
@@ -40,10 +43,18 @@ void ChangeScene() {
 			scene = Scene::kTitle;
 			delete gameScene;
 			gameScene = nullptr;
-			titleScene = new TitleScene;
-			titleScene->Initialize();
+			
 		}
 		break;
+
+
+
+		case Scene::kClear:
+		if (player_->Clear==1) {
+			    titleScene = new TitleScene;
+			    titleScene->Initialize();
+		}
+			break;
 	}
 }
 
